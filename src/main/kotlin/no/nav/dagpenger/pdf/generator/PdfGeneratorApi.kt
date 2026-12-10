@@ -17,6 +17,7 @@ import no.nav.dagpenger.pdf.observability.registrerHtmlStørrelse
 import no.nav.dagpenger.pdf.observability.registrerPdfStørrelse
 
 private val logg = KotlinLogging.logger {}
+private val sikkerlogg = KotlinLogging.logger("tjenestekall")
 
 fun Application.pdfGeneratorApi() {
     routing {
@@ -30,6 +31,7 @@ fun Application.pdfGeneratorApi() {
                 return@post
             }
             logg.info { "Mottok forespørsel om å konvertere HTML til pdf for sak $sakId" }
+            sikkerlogg.info { "API forespørsel om å konvertere html: $htmlContent" }
             val pdf = lagPdfOgMål(PdfFlyt.API_MED_SAKID, lagHtml(sakId = sakId, htmlBody = htmlContent))
             logg.info { "Konverterte HTML til pdf for sak $sakId, størrelse ${pdf.size} bytes" }
             call.respond(HttpStatusCode.OK, pdf)
