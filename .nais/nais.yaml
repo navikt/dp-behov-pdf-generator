@@ -47,7 +47,8 @@ spec:
     inbound:
       rules:
         - application: dp-rapportering
-        - application: dp-melding-om-vedtak
+        - application: dp-meldekortregister
+        - application: dp-meldekort
     outbound:
       rules:
         - application: dp-mellomlagring
