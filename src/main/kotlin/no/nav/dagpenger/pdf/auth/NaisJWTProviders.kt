@@ -1,0 +1,33 @@
+package no.nav.dagpenger.pdf.auth
+
+import com.auth0.jwk.JwkProviderBuilder
+import io.ktor.server.auth.jwt.JWTAuthenticationProvider
+import java.net.URI
+import java.net.URL
+
+fun JWTAuthenticationProvider.Config.verifier(type: NaisJWTProviders) {
+    type.createVerifier(this)
+}
+
+abstract class NaisJWTProviders private constructor(
+    private val jwksUri: URL,
+    private val issuer: String,
+    private val clientId: String,
+) {
+    constructor(jwksUri: String, issuer: String, clientId: String) : this(
+        jwksUri = URI(getEnvOrSystem(jwksUri)).toURL(),
+        issuer = getEnvOrSystem(issuer),
+        clientId = getEnvOrSystem(clientId),
+    )
+
+    fun createVerifier(config: JWTAuthenticationProvider.Config) {
+        config.verifier(
+            JwkProviderBuilder(jwksUri).build(),
+            issuer,
+        ) { this.withAudience(clientId) }
+    }
+}
+
+private fun getEnvOrSystem(name: String) = System.getenv(name) ?: System.getProperty(name) ?: error("Mangler miljøvariabel $name")
+
+object AzureAd : NaisJWTProviders("AZURE_OPENID_CONFIG_JWKS_URI", "AZURE_OPENID_CONFIG_ISSUER", "AZURE_APP_CLIENT_ID")

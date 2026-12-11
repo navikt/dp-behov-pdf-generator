@@ -24,6 +24,7 @@ dependencies {
     testImplementation("io.ktor:ktor-server-test-host-jvm:${libs.versions.ktor.get()}")
     testImplementation(libs.ktor.client.mock)
     testImplementation(libs.mockk)
+    testImplementation(libs.mock.oauth2.server)
     testImplementation(libs.bundles.kotest.assertions)
     testImplementation(libs.bundles.naisful.rapid.and.rivers.test)
 }
